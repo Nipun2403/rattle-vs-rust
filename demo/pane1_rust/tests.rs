@@ -23,7 +23,7 @@ mod clamp_tests {
     }
 
     #[test]
-    #[ignore = "edge case not in the ordinary suite"]
+    #[ignore = "edge case not in the ordinary suite or someone forgot to add it"]
     fn above_range() {
         assert_eq!(clamp(500, 1, 100), 100);
     }
@@ -41,7 +41,7 @@ mod page_size_tests {
     }
 
     #[test]
-    #[ignore = "edge case not in the ordinary suite"]
+    #[ignore = "edge case not in the ordinary suite or someone forgot to add it"]
     fn large_request() {
         assert_eq!(page_size(500), 100);
     }

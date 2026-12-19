@@ -1,9 +1,9 @@
 command: bash -c rustc --edition 2021 --test tests.rs -o clamp_tests && ./clamp_tests
 
 running 6 tests
-test clamp_tests::above_range ... ignored, edge case not in the ordinary suite
+test clamp_tests::above_range ... ignored, edge case not in the ordinary suite or someone forgot to add it
+test page_size_tests::large_request ... ignored, edge case not in the ordinary suite or someone forgot to add it
 test clamp_tests::below_range ... ok
-test page_size_tests::large_request ... ignored, edge case not in the ordinary suite
 test clamp_tests::inside_range ... ok
 test clamp_tests::on_the_bounds ... ok
 test page_size_tests::ordinary_requests ... ok

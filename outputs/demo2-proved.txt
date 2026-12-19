@@ -1,4 +1,4 @@
-command: bash -c rattle-run --proved pane3_contracts
+command: bash -c rattle-run --proved demo2_dialect
 clamp(20, 1, 100) = 20
 page_size(20) = 20
 clamp(0, 1, 100) = 1
@@ -7,6 +7,6 @@ clamp(1, 1, 100) = 1
 page_size(1) = 1
 clamp(100, 1, 100) = 100
 page_size(100) = 100
-clamp(500, 1, 100) = 100
-page_size(500) = 100
+clamp(500, 1, 100) = 1
+page_size(500) = 1
 exit: 0

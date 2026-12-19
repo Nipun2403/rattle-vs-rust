@@ -5,6 +5,7 @@ pub fn clamp(x: u32, lo: u32, hi: u32) -> u32 {
     if y < lo {
         y = lo;
     }
+    // Bug: this branch assigns y = lo. The fix is y = hi.
     if y > hi {
         y = lo;
     }

@@ -1,0 +1,2 @@
+rattle-x86_64-linux.tar.gz: OK
+/home/peewee/codes/Repos/rattle/toolchain/rattle-x86_64-linux/bin/rattle: OK

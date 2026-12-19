@@ -1,0 +1,13 @@
+command: bash -c rustc --edition 2021 --test clamp.rs -o clamp_tests && ./clamp_tests
+
+running 6 tests
+test clamp_tests::above_range ... ignored, edge case not in the ordinary suite
+test clamp_tests::below_range ... ok
+test page_size_tests::large_request ... ignored, edge case not in the ordinary suite
+test clamp_tests::inside_range ... ok
+test clamp_tests::on_the_bounds ... ok
+test page_size_tests::ordinary_requests ... ok
+
+test result: ok. 4 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+exit: 0

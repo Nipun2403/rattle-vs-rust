@@ -1,0 +1,35 @@
+command: bash -c ./clamp_tests --include-ignored
+
+running 6 tests
+test clamp_tests::below_range ... ok
+test clamp_tests::above_range ... FAILED
+test clamp_tests::inside_range ... ok
+test clamp_tests::on_the_bounds ... ok
+test page_size_tests::large_request ... FAILED
+test page_size_tests::ordinary_requests ... ok
+
+failures:
+
+---- clamp_tests::above_range stdout ----
+
+thread 'clamp_tests::above_range' (77) panicked at clamp.rs:46:9:
+assertion `left == right` failed
+  left: 1
+ right: 100
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- page_size_tests::large_request stdout ----
+
+thread 'page_size_tests::large_request' (81) panicked at clamp.rs:65:9:
+assertion `left == right` failed
+  left: 1
+ right: 100
+
+
+failures:
+    clamp_tests::above_range
+    page_size_tests::large_request
+
+test result: FAILED. 4 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+exit: 101

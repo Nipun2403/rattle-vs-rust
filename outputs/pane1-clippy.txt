@@ -1,0 +1,2 @@
+command: clippy-driver --edition 2021 clamp.rs
+exit: 0

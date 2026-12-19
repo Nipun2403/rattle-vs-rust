@@ -1,4 +1,4 @@
-command: bash -c rustc --edition 2021 --test clamp.rs -o clamp_tests && ./clamp_tests
+command: bash -c rustc --edition 2021 --test tests.rs -o clamp_tests && ./clamp_tests
 
 running 6 tests
 test clamp_tests::above_range ... ignored, edge case not in the ordinary suite

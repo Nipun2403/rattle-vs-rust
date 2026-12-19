@@ -55,7 +55,7 @@ case ${1:-all} in
     cd /work/pane1_rust
     pane1_status=0
     log pane1-run.txt bash -c 'rustc --edition 2021 clamp.rs -o clamp && ./clamp' || pane1_status=$?
-    log pane1-tests.txt bash -c 'rustc --edition 2021 --test clamp.rs -o clamp_tests && ./clamp_tests' || pane1_status=$?
+    log pane1-tests.txt bash -c 'rustc --edition 2021 --test tests.rs -o clamp_tests && ./clamp_tests' || pane1_status=$?
     # Ignored tests are expected to fail; still continue to Clippy.
     log pane1-tests-ignored.txt bash -c './clamp_tests --include-ignored' || true
     need_clippy

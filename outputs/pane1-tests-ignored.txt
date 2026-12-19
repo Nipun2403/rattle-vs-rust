@@ -12,7 +12,7 @@ failures:
 
 ---- clamp_tests::above_range stdout ----
 
-thread 'clamp_tests::above_range' (77) panicked at clamp.rs:46:9:
+thread 'clamp_tests::above_range' (77) panicked at tests.rs:28:9:
 assertion `left == right` failed
   left: 1
  right: 100
@@ -20,7 +20,7 @@ note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 
 ---- page_size_tests::large_request stdout ----
 
-thread 'page_size_tests::large_request' (81) panicked at clamp.rs:65:9:
+thread 'page_size_tests::large_request' (81) panicked at tests.rs:46:9:
 assertion `left == right` failed
   left: 1
  right: 100

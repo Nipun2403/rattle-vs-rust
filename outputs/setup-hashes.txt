@@ -1,2 +1,4 @@
+fd8940895869c128ae6f43b01366ef292168f139a247633582601b729179fcca  rattle-x86_64-linux.tar.gz
 rattle-x86_64-linux.tar.gz: OK
-/home/peewee/codes/Repos/rattle/toolchain/rattle-x86_64-linux/bin/rattle: OK
+f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0  rattle-x86_64-linux/bin/rattle
+rattle-x86_64-linux/bin/rattle: OK

@@ -23,6 +23,33 @@ need_clippy() {
   fi
 }
 
+pane3_source() {
+  local candidate
+  for candidate in \
+    /work/pane3_contracts/src/main.rt \
+    "$(cd "$(dirname "$0")/.." && pwd)/demo/pane3_contracts/src/main.rt"
+  do
+    if [ -f "$candidate" ]; then
+      printf '%s\n' "$candidate"
+      return 0
+    fi
+  done
+  return 1
+}
+
+require_buggy_pane3_source() {
+  local src
+  if ! src=$(pane3_source); then
+    echo "error: cannot find demo/pane3_contracts/src/main.rt. The buggy log must not be overwritten from the fixed tree." >&2
+    exit 1
+  fi
+  # The high branch must still assign y = lo. The low branch also assigns y = lo.
+  if ! grep -A2 'if y > hi' "$src" | grep -q 'y = lo'; then
+    echo "error: pane3-buggy refuses to run because demo/pane3_contracts/src/main.rt no longer has the high-branch assignment y = lo. The buggy log must not be overwritten from the fixed tree." >&2
+    exit 1
+  fi
+}
+
 case ${1:-all} in
   pane1)
     cd /work/pane1_rust
@@ -40,6 +67,7 @@ case ${1:-all} in
     log pane2-proved.txt bash -c 'rattle-run --proved pane2_dialect'
     ;;
   pane3-buggy)
+    require_buggy_pane3_source
     cd /work
     log pane3-buggy.txt bash -c 'rattle-run --proved pane3_contracts'
     ;;
@@ -48,6 +76,7 @@ case ${1:-all} in
     log pane3-fixed.txt bash -c 'rattle-run --proved pane3_contracts'
     ;;
   all)
+    require_buggy_pane3_source
     "$0" pane1
     "$0" pane2
     # Pane 3 buggy is expected to fail. If it proves, the contract is too weak.

@@ -1,0 +1,29 @@
+Trying to pull docker.io/library/rust:1-bookworm...
+Getting image source signatures
+Copying blob sha256:5c1b0dcd7bec1065c015c6b58846bb126a52bb3f413047c236b935c0b86ae23d
+Copying blob sha256:7a0f09ed50fc45b7720dfd8e71b473402e44de0efabdc9f035e153a488a19033
+Copying blob sha256:ed3691e25b330046d75e04544f29e59b59c6b0fd531b884644deae890d083a56
+Copying blob sha256:947a1ddac05962828b377dd99187238e77dba9c240bdc36c788f0b9d61ad614d
+Copying blob sha256:d55abb2a91a4b88cbfd3695edc4d0eb74534aa13938e03eff8cc3386bbdeac96
+Copying config sha256:df05a902a6aee721e0c995b14e2e3285519ba77a1356568fafc2a708b7688462
+Writing manifest to image destination
+df05a902a6aee721e0c995b14e2e3285519ba77a1356568fafc2a708b7688462
+rustc 1.100.1 (20ddd0171 2026-11-25)
+usage: rattle-run [OPTION]... FILE.rt|CRATE_DIR [-- ARGUMENT...]
+
+Compiles one Rattle program with the prebuilt standard library and runs it.
+
+  FILE.rt      a single source file (a .rs file is read in the Rust dialect)
+  CRATE_DIR    a folder with src/main.rt and optionally specs/, lemmas/ and proofs/
+
+options:
+  --unproved        compile without checking any proof (default)
+  --proved          check the proofs and compile only if the program gets a verdict
+  --release         optimize with -O3
+  --name NAME       the crate's name (default: the file's or folder's name)
+  -o, --output FILE also copy the executable to FILE
+  --build-only      do not run the program
+  --axiom NAME      allow an axiom in a proved build, such as Prim.Axiom.lem
+  --threads COUNT   threads for the compiler
+  -h, --help        print this text
+exit:6
